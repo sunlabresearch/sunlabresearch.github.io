@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Intelligent Information Processing Group">
+  <meta name="description" content="智能信息处理课题组 | Intelligent Information Processing Group">
+  <title>智能信息处理课题组</title>
+
+  <!-- 字体：Montserrat（标题）/ Barlow（正文），加载失败时自动回退到系统字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==================== 设计系统（参考 predictibd.dk 的 CSS 变量） ==================== */
+    :root {
+      /* 颜色 */
+      --color-valhalla: #211a51;      /* 深藏紫蓝：标题、主文字 */
+      --color-jacarta: #312965;       /* 次级深蓝 */
+      --color-dark-blue: #4406e0;     /* 电光蓝：链接、按钮、强调 */
+      --color-athens-gray: #f1f1f3;   /* 浅灰：卡片背景 */
+      --color-middle-gray: #e2e2e9;   /* 中灰：边框、hover */
+      --color-storm-gray: #6b6b8e;    /* 灰蓝：次要文字 */
+      --color-british-gray: #b4b4c5;  /* 浅灰蓝 */
+      --color-white: #ffffff;
+      --color-panic: #c74359;         /* 警示红（少量点缀） */
+
+      /* 字体 */
+      --font-primary: "Barlow", ui-sans-serif, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-secondary: "Montserrat", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-tertiary: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* 布局 */
+      --container: 1200px;
+      --radius: 2rem;                 /* 大圆角卡片 */
+      --radius-sm: 1.2rem;
+      --spacing-base: 2rem;
+      --transition: 0.3s ease;
+      --shadow: 0 10px 30px rgba(33, 26, 81, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-primary);
+      color: var(--color-valhalla);
+      background: var(--color-white);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--color-dark-blue); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--color-jacarta); }
+    ul { list-style: none; }
+
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 2rem; }
+
+    /* 小标签（等宽字体、大写、字距拉开） */
+    .eyebrow {
+      font-family: var(--font-tertiary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-dark-blue);
+      margin-bottom: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .eyebrow::before { content: ''; width: 2.4rem; height: 2px; background: var(--color-dark-blue); display: inline-block; }
+
+    .section-title {
+      font-family: var(--font-secondary);
+      font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .section-lead { color: var(--color-storm-gray); max-width: 640px; font-size: 1.05rem; }
+
+    section { padding: 7rem 0; }
+    .section-head { margin-bottom: 3.5rem; }
+
+    /* ==================== 顶部导航 ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-middle-gray);
+    }
+    .navbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 2rem; max-width: var(--container); margin: 0 auto; }
+
+    .brand { display: flex; align-items: center; gap: 0.8rem; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-dark-blue), var(--color-valhalla));
+      color: #fff;
+      display: grid; place-items: center;
+      font-family: var(--font-secondary); font-weight: 800; font-size: 1rem;
+    }
+    .brand-name { font-family: var(--font-secondary); font-weight: 700; font-size: 1.05rem; color: var(--color-valhalla); line-height: 1.2; }
+    .brand-sub { font-family: var(--font-tertiary); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-storm-gray); }
+
+    .nav-links { display: flex; align-items: center; gap: 0.4rem; }
+    .nav-links a {
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      color: var(--color-valhalla);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { background: var(--color-athens-gray); color: var(--color-dark-blue); }
+    .nav-links .btn-nav {
+      background: var(--color-dark-blue); color: #fff;
+      margin-left: 0.6rem;
+    }
+    .nav-links .btn-nav:hover { background: var(--color-valhalla); color: #fff; }
+
+    .menu-toggle { display: none; background: none; border: none; font-size: 1.6rem; color: var(--color-valhalla); cursor: pointer; }
+
+    /* ==================== Hero ==================== */
+    .hero {
+      position: relative;
+      padding: 8rem 0 9rem;
+      overflow: hidden;
+      background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(68, 6, 224, 0.10), transparent 60%),
+        radial-gradient(50rem 30rem at 0% 110%, rgba(68, 6, 224, 0.07), transparent 60%),
+        linear-gradient(180deg, #fff 0%, #fafafe 100%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -12rem; top: -12rem;
+      width: 34rem; height: 34rem;
+      border: 1.5px solid rgba(68, 6, 224, 0.12);
+      border-radius: 50%;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -6rem; top: -6rem;
+      width: 22rem; height: 22rem;
+      border: 1.5px solid rgba(68, 6, 224, 0.10);
+      border-radius: 50%;
+    }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 860px; }
+
+    .hero .eyebrow { font-size: 0.85rem; }
+    .hero h1 {
+      font-family: var(--font-secondary);
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.6rem;
+    }
+    .hero h1 .grad { background: linear-gradient(100deg, var(--color-dark-blue), var(--color-jacarta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--color-storm-gray); max-width: 640px; margin-bottom: 2.6rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 1.7rem;
+      border-radius: 999px;
+      font-weight: 600; font-size: 0.98rem;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--color-dark-blue); color: #fff; box-shadow: 0 8px 24px rgba(68, 6, 224, 0.3); }
+    .btn-primary:hover { background: var(--color-valhalla); color: #fff; transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--color-valhalla); border: 1.5px solid var(--color-middle-gray); }
+    .btn-ghost:hover { border-color: var(--color-valhalla); transform: translateY(-2px); }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Hero 底部数据条 */
+    .hero-stats {
+      margin-top: 4.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .stat-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-middle-gray);
+      border-radius: var(--radius-sm);
+      padding: 1.3rem 1.4rem;
+      box-shadow: 0 4px 14px rgba(33, 26, 81, 0.05);
+    }
+    .stat-card strong {
+      display: block;
+      font-family: var(--font-secondary);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--color-dark-blue);
+      line-height: 1.1;
+      margin-bottom: 0.2rem;
+    }
+    .stat-card span { color: var(--color-storm-gray); font-size: 0.88rem; }
+
+    /* ==================== 课题组简介 ==================== */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; }
+    .about-text p { color: var(--color-storm-gray); margin-bottom: 1.1rem; }
+    .about-text p strong { color: var(--color-valhalla); }
+    .about-highlight {
+      background: var(--color-athens-gray);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+    }
+    .about-highlight h3 { font-family: var(--font-secondary); font-size: 1.2rem; margin-bottom: 1.2rem; }
+    .about-highlight ul { display: grid; gap: 0.85rem; }
+    .about-highlight li {
+      display: flex; gap: 0.7rem; align-items: flex-start;
+      color: var(--color-valhalla); font-size: 0.98rem;
+    }
+    .about-highlight li::before {
+      content: '';
+      flex: 0 0 auto;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--color-dark-blue);
+      margin-top: 0.55rem;
+    }
+
+    /* ==================== 研究方向卡片 ==================== */
+    .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .research-card {
+      background: var(--color-athens-gray);
+      border-radius: var(--radius);
+      padding: 2.2rem 2rem;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+    .research-card:hover { background: var(--color-white); transform: translateY(-6px); box-shadow: var(--shadow); }
+    .research-icon {
+      width: 3.4rem; height: 3.4rem;
+      border-radius: 14px;
+      background: var(--color-white);
+      display: grid; place-items: center;
+      color: var(--color-dark-blue);
+      margin-bottom: 1.4rem;
+    }
+    .research-card:hover .research-icon { background: var(--color-valhalla); color: #fff; }
+    .research-icon svg { width: 1.5rem; height: 1.5rem; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .research-card h3 { font-family: var(--font-secondary); font-size: 1.2rem; margin-bottom: 0.6rem; }
+    .research-card p { color: var(--color-storm-gray); font-size: 0.95rem; }
+    .research-card .tag {
+      display: inline-block;
+      margin-top: 1.1rem;
+      font-family: var(--font-tertiary);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-storm-gray);
+    }
+
+    /* ==================== 数据带（深色） ==================== */
+    .numbers-band {
+      background: var(--color-valhalla);
+      color: #fff;
+      padding: 5.5rem 0;
+    }
+    .numbers-band .eyebrow { color: var(--color-british-gray); }
+    .numbers-band .eyebrow::before { background: var(--color-british-gray); }
+    .numbers-band .section-title { color: #fff; }
+    .numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+    .number-item strong {
+      display: block;
+      font-family: var(--font-secondary);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .number-item strong em { font-style: normal; color: var(--color-british-gray); }
+    .number-item span { color: var(--color-british-gray); font-size: 0.92rem; }
+
+    /* ==================== 团队成员 ==================== */
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+    .member-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-middle-gray);
+      border-radius: var(--radius);
+      padding: 2rem 1.6rem;
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .member-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--color-british-gray); }
+    .member-avatar {
+      width: 5.2rem; height: 5.2rem;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-dark-blue), var(--color-valhalla));
+      color: #fff;
+      display: grid; place-items: center;
+      font-family: var(--font-secondary); font-weight: 700; font-size: 1.6rem;
+    }
+    .member-card h3 { font-family: var(--font-secondary); font-size: 1.08rem; margin-bottom: 0.15rem; }
+    .member-card .role { color: var(--color-dark-blue); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .member-card .email { color: var(--color-storm-gray); font-size: 0.82rem; word-break: break-all; }
+
+    /* ==================== 发表论文 ==================== */
+    .pub-list { display: grid; gap: 0.8rem; }
+    .pub-item {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+      gap: 1.6rem;
+      align-items: baseline;
+      padding: 1.5rem 1.6rem;
+      background: var(--color-athens-gray);
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), transform var(--transition);
+      cursor: pointer;
+    }
+    .pub-item:hover { background: var(--color-middle-gray); transform: translateX(4px); }
+    .pub-year {
+      font-family: var(--font-tertiary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-dark-blue);
+    }
+    .pub-item h3 { font-family: var(--font-secondary); font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .pub-item p { color: var(--color-storm-gray); font-size: 0.9rem; }
+    .pub-venue {
+      font-family: var(--font-tertiary);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-storm-gray);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* ==================== 课题组动态 ==================== */
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .news-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-middle-gray);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.8rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .news-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--color-british-gray); }
+    .news-date { font-family: var(--font-tertiary); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--color-storm-gray); text-transform: uppercase; }
+    .news-card h3 { font-family: var(--font-secondary); font-size: 1.05rem; line-height: 1.4; }
+    .news-card p { color: var(--color-storm-gray); font-size: 0.9rem; }
+    .news-card .more { margin-top: auto; font-weight: 600; font-size: 0.9rem; }
+
+    /* ==================== 联系我们（参考 predictibd.dk/contact） ==================== */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+
+    .contact-card {
+      background: var(--color-athens-gray);
+      border-radius: var(--radius);
+      padding: 2.6rem 2.4rem;
+    }
+    .contact-card h3 {
+      font-family: var(--font-secondary);
+      font-size: 1.25rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--color-middle-gray);
+    }
+    .contact-row { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: flex-start; }
+    .contact-row svg { flex: 0 0 auto; width: 1.3rem; height: 1.3rem; stroke: var(--color-dark-blue); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-top: 0.2rem; }
+    .contact-row .label { font-family: var(--font-tertiary); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-storm-gray); display: block; margin-bottom: 0.15rem; }
+    .contact-row .value { color: var(--color-valhalla); font-size: 0.98rem; }
+    .contact-row .value a { font-weight: 600; }
+
+    .contact-social { display: flex; gap: 0.8rem; margin-top: 1.8rem; }
+    .contact-social a {
+      width: 3.1rem; height: 3.1rem;
+      border-radius: 50%;
+      background: var(--color-white);
+      display: grid; place-items: center;
+      color: var(--color-dark-blue);
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+    .contact-social a:hover { background: var(--color-dark-blue); color: #fff; transform: translateY(-2px); }
+    .contact-social svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+
+    /* 地图占位 */
+    .map-placeholder {
+      border-radius: var(--radius);
+      background:
+        linear-gradient(160deg, rgba(68,6,224,0.06), rgba(68,6,224,0.12)),
+        var(--color-athens-gray);
+      border: 1px dashed var(--color-british-gray);
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--color-storm-gray);
+      font-size: 0.95rem;
+    }
+    .map-placeholder strong { display: block; color: var(--color-valhalla); font-family: var(--font-secondary); margin-bottom: 0.4rem; }
+
+    /* ==================== 页脚 ==================== */
+    .site-footer {
+      background: var(--color-valhalla);
+      color: #fff;
+      margin-top: 4rem;
+      padding: 4.5rem 0 0;
+    }
+    .footer-grid {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 2rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-col h4 {
+      font-family: var(--font-secondary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .footer-col p, .footer-col a { color: var(--color-british-gray); font-size: 0.9rem; display: block; }
+    .footer-col a { margin-bottom: 0.6rem; }
+    .footer-col a:hover { color: #fff; }
+    .footer-brand { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem; }
+    .footer-brand .brand-logo { width: 40px; height: 40px; font-size: 0.9rem; }
+    .footer-col p { margin-bottom: 0.6rem; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 1.4rem 2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      color: var(--color-british-gray);
+      font-size: 0.85rem;
+    }
+
+    /* ==================== 响应式 ==================== */
+    @media (max-width: 980px) {
+      section { padding: 5rem 0; }
+      .research-grid, .team-grid, .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats, .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .pub-item { grid-template-columns: 4.5rem minmax(0, 1fr); }
+      .pub-venue { grid-column: 2; text-align: left; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        background: #fff;
+        padding: 1rem 2rem 1.4rem;
+        border-bottom: 1px solid var(--color-middle-gray);
+        box-shadow: 0 20px 40px rgba(33, 26, 81, 0.1);
+      }
+      .nav-links.is-open { display: flex; align-items: stretch; }
+      .nav-links a { padding: 0.8rem 0.5rem; border-radius: 10px; }
+      .nav-links .btn-nav { margin-left: 0; margin-top: 0.4rem; justify-content: center; text-align: center; }
+      .menu-toggle { display: block; }
+      .research-grid, .team-grid, .news-grid, .hero-stats, .numbers-grid, .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding: 5.5rem 0 6rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== 顶部导航 ==================== -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="主导航">
+      <a class="brand" href="#home">
+        <span class="brand-logo">IIP</span>
+        <span>
+          <span class="brand-name">智能信息处理课题组</span><br>
+          <span class="brand-sub">IIP Group · XX University</span>
+        </span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">课题组简介</a>
+        <a href="#research">研究方向</a>
+        <a href="#team">团队成员</a>
+        <a href="#publications">发表论文</a>
+        <a href="#contact">联系我们</a>
+        <a class="btn-nav" href="#recruit">加入我们</a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="菜单">☰</button>
+    </nav>
+  </header>
+
+  <!-- ==================== Hero ==================== -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <p class="eyebrow">National Research Group</p>
+      <h1>让机器理解世界，<br>让数据创造价值<span class="grad">。</span></h1>
+      <p class="lede">
+        智能信息处理课题组（IIP Group）依托 XX 大学计算机科学与技术学院，
+        围绕机器学习、自然语言处理、计算机视觉与大数据分析开展前沿研究，
+        服务医疗、金融、制造等行业的智能化转型。
+      </p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#research">探索研究方向 →</a>
+        <a class="btn btn-ghost" href="#recruit">招生信息</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card"><strong>25+</strong><span>在读硕博研究生</span></div>
+        <div class="stat-card"><strong>120+</strong><span>发表 SCI / 会议论文</span></div>
+        <div class="stat-card"><strong>12</strong><span>国家 / 省部级项目</span></div>
+        <div class="stat-card"><strong>15</strong><span>授权发明专利</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 课题组简介 ==================== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">About us</p>
+        <h2 class="section-title">关于课题组</h2>
+        <p class="section-lead">一支跨学科、国际化的研究团队，致力于基础算法创新与行业应用落地。</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            智能信息处理课题组于 <strong>2015 年</strong>成立，现有教授 1 名、副教授 2 名、
+            博士研究生 8 名、硕士研究生 15 名。课题组先后承担国家自然科学基金、国家重点研发计划
+            子课题等科研项目 <strong>12 项</strong>，累计发表论文 <strong>120 余篇</strong>。
+          </p>
+          <p>
+            我们坚持「研究有深度、落地有温度」，与多家企业共建联合实验室，
+            研究成果已在医疗影像辅助诊断、智能客服、工业质检等场景得到应用。
+          </p>
+          <p>
+            课题组与美国、欧洲多所高校保持长期合作，支持学生联合培养与海外交流。
+          </p>
+        </div>
+
+        <div class="about-highlight">
+          <h3>课题组特色</h3>
+          <ul>
+            <li>国家自然科学基金等国家级项目支撑，科研经费充足</li>
+            <li>顶级会议（CVPR / NeurIPS / ACL / ICML）持续输出成果</li>
+            <li>与头部企业共建联合实验室，贴近真实应用场景</li>
+            <li>完善的学术指导体系与代码 / 数据基础设施</li>
+            <li>鼓励国际交流，支持联合培养与海外访学</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 研究方向 ==================== -->
+  <section id="research" style="background: var(--color-white);">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Research areas</p>
+        <h2 class="section-title">研究方向</h2>
+        <p class="section-lead">四个方向交叉融合，覆盖从基础理论到应用系统的完整链路。</p>
+      </div>
+
+      <div class="research-grid">
+        <div class="research-card">
+          <div class="research-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+          </div>
+          <h3>机器学习</h3>
+          <p>深度神经网络、强化学习、迁移学习与可解释人工智能的理论与方法研究。</p>
+          <span class="tag">Deep Learning</span>
+        </div>
+
+        <div class="research-card">
+          <div class="research-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.2"/></svg>
+          </div>
+          <h3>自然语言处理</h3>
+          <p>大语言模型、文本理解与生成、知识图谱构建及跨语言知识推理。</p>
+          <span class="tag">NLP · LLM</span>
+        </div>
+
+        <div class="research-card">
+          <div class="research-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.4"/></svg>
+          </div>
+          <h3>计算机视觉</h3>
+          <p>图像识别、目标检测、医学影像分析与多模态视觉理解。</p>
+          <span class="tag">Vision</span>
+        </div>
+
+        <div class="research-card">
+          <div class="research-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 18V8M10 18V4M16 18v-7M22 18H2"/></svg>
+          </div>
+          <h3>大数据分析</h3>
+          <p>海量数据挖掘、时序分析、智能推荐与行业知识发现。</p>
+          <span class="tag">Data Mining</span>
+        </div>
+
+        <div class="research-card">
+          <div class="research-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 14h4"/></svg>
+          </div>
+          <h3>多模态学习</h3>
+          <p>文本、图像、语音等多模态信息的对齐、融合与跨模态推理。</p>
+          <span class="tag">Multimodal</span>
+        </div>
+
+        <div class="research-card">
+          <div class="research-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-9.5-10A5.4 5.4 0 0 1 12 5.8 5.4 5.4 0 0 1 21.5 11C19 15.4 12 21 12 21z"/></svg>
+          </div>
+          <h3>智慧医疗</h3>
+          <p>医学影像辅助诊断、临床风险预测与可解释辅助决策系统。</p>
+          <span class="tag">AI4Health</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 数据带（深色） ==================== -->
+  <section class="numbers-band" id="achievements">
+    <div class="container">
+      <p class="eyebrow">By the numbers</p>
+      <h2 class="section-title">十年耕耘，一组数字</h2>
+      <div class="numbers-grid">
+        <div class="number-item"><strong>120<em>+</em></strong><span>发表学术论文（SCI / 顶会）</span></div>
+        <div class="number-item"><strong>12</strong><span>国家级 / 省部级科研项目</span></div>
+        <div class="number-item"><strong>15</strong><span>授权发明专利</span></div>
+        <div class="number-item"><strong>40<em>+</em></strong><span>毕业校友遍布国内外</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 团队成员 ==================== -->
+  <section id="team">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">People</p>
+        <h2 class="section-title">团队成员</h2>
+        <p class="section-lead">课题组长 + 青年教师 + 硕博研究生，共同构成一支充满活力的研究队伍。</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="member-card">
+          <div class="member-avatar">张</div>
+          <h3>张教授</h3>
+          <p class="role">课题组长 · 教授 · 博导</p>
+          <p class="email">zhang@university.edu.cn</p>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">李</div>
+          <h3>李副教授</h3>
+          <p class="role">副教授 · 硕导</p>
+          <p class="email">li@university.edu.cn</p>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">王</div>
+          <h3>王副教授</h3>
+          <p class="role">副教授 · 硕导</p>
+          <p class="email">wang@university.edu.cn</p>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">博</div>
+          <h3>博士研究生 × 8</h3>
+          <p class="role">在读博士生</p>
+          <p class="email">机器学习 / NLP / 视觉</p>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">硕</div>
+          <h3>硕士研究生 × 15</h3>
+          <p class="role">在读硕士生</p>
+          <p class="email">数据挖掘 / 推荐系统</p>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">友</div>
+          <h3>毕业校友 40+</h3>
+          <p class="role">已毕业校友</p>
+          <p class="email">就职于高校、企业、研究机构</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 发表论文 ==================== -->
+  <section id="publications" style="background: var(--color-white);">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Publications</p>
+        <h2 class="section-title">近期代表成果</h2>
+        <p class="section-lead">近三年在 CVPR、NeurIPS、ACL、ICML 等顶级会议与期刊发表论文数十篇。</p>
+      </div>
+
+      <div class="pub-list">
+        <article class="pub-item">
+          <span class="pub-year">2025</span>
+          <div>
+            <h3>A Unified Framework for Multi-Modal Reasoning</h3>
+            <p>Zhang X., Li Y., Wang Z.</p>
+          </div>
+          <span class="pub-venue">CVPR 2025</span>
+        </article>
+        <article class="pub-item">
+          <span class="pub-year">2024</span>
+          <div>
+            <h3>Efficient Pre-training for Lightweight Language Models</h3>
+            <p>Zhang X., Chen L., Liu M.</p>
+          </div>
+          <span class="pub-venue">NeurIPS 2024</span>
+        </article>
+        <article class="pub-item">
+          <span class="pub-year">2024</span>
+          <div>
+            <h3>Adaptive Domain Alignment for Cross-Dataset Generalization</h3>
+            <p>Li Y., Wang Z., Zhang X.</p>
+          </div>
+          <span class="pub-venue">TPAMI 2024</span>
+        </article>
+        <article class="pub-item">
+          <span class="pub-year">2023</span>
+          <div>
+            <h3>Deep Reinforcement Learning for Sequential Decision Making</h3>
+            <p>Wang Z., Li Y., Zhang X.</p>
+          </div>
+          <span class="pub-venue">ICML 2023</span>
+        </article>
+        <article class="pub-item">
+          <span class="pub-year">2023</span>
+          <div>
+            <h3>Graph Neural Networks for Knowledge Graph Reasoning</h3>
+            <p>Li Y., Liu M., Zhang X.</p>
+          </div>
+          <span class="pub-venue">AAAI 2023</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 课题组动态 ==================== -->
+  <section id="news">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">News</p>
+        <h2 class="section-title">课题组动态</h2>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card">
+          <span class="news-date">2026 / 08</span>
+          <h3>课题组 2 篇论文被 NeurIPS 2026 接收</h3>
+          <p>多模态推理与高效训练方向各有一篇工作获得接收。</p>
+          <a class="more" href="#">阅读全文 →</a>
+        </article>
+        <article class="news-card">
+          <span class="news-date">2026 / 05</span>
+          <h3>张教授受邀在国际学术会议作主旨报告</h3>
+          <p>报告主题为大语言模型时代的智能信息处理新范式。</p>
+          <a class="more" href="#">阅读全文 →</a>
+        </article>
+        <article class="news-card">
+          <span class="news-date">2026 / 03</span>
+          <h3>2026 级研究生招生进行中</h3>
+          <p>欢迎对人工智能研究感兴趣的同学投递简历。</p>
+          <a class="more" href="#recruit">了解详情 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 招生信息 ==================== -->
+  <section id="recruit" style="background: var(--color-white);">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Join us</p>
+        <h2 class="section-title">招生信息</h2>
+        <p class="section-lead">常年招收硕士、博士研究生，欢迎优秀本科生进组参与科研训练。</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>我们期待这样的你：</p>
+          <p>
+            · 对人工智能、机器学习有浓厚兴趣，具备较强的自学能力<br>
+            · 扎实的编程基础（Python / C++）与良好的数学功底<br>
+            · 有科研训练、学科竞赛或论文发表经历者优先<br>
+            · 能够投入时间，与课题组共同成长
+          </p>
+          <p>
+            支持优秀硕士生转博、联合培养与海外交流；课题组为每位成员提供充足的算力资源与学术指导。
+          </p>
+          <div class="hero-btns" style="margin-top: 1.6rem;">
+            <a class="btn btn-primary" href="mailto:zhang@university.edu.cn">发送简历</a>
+            <a class="btn btn-ghost" href="#contact">联系我们</a>
+          </div>
+        </div>
+
+        <div class="about-highlight">
+          <h3>申请方式</h3>
+          <ul>
+            <li>将个人简历（含成绩单、获奖与项目经历）发送至 zhang@university.edu.cn</li>
+            <li>邮件标题注明「2026 级研究生申请 + 姓名 + 学校」</li>
+            <li>一周内回复初筛结果，通过后安排线上面试</li>
+            <li>随时欢迎来信咨询，实验室可预约参观</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 联系我们（参考 predictibd.dk/contact） ==================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title">联系我们</h2>
+        <p class="section-lead">有任何问题或合作意向，欢迎通过以下方式联系我们。</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>课题组信息</h3>
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-9.5-10A5.4 5.4 0 0 1 12 5.8 5.4 5.4 0 0 1 21.5 11C19 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></svg>
+            <div>
+              <span class="label">Visiting address · 地址</span>
+              <span class="value">XX 省 XX 市 XX 区 XX 路 XX 号<br>XX 大学 XX 楼 501 室</span>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24"><rect x="4.5" y="6.5" width="15" height="11" rx="2"/><path d="M5.2 7.4 12 12.7l6.8-5.3"/></svg>
+            <div>
+              <span class="label">Email · 邮箱</span>
+              <span class="value"><a href="mailto:zhang@university.edu.cn">zhang@university.edu.cn</a><br>
+              <a href="mailto:group@university.edu.cn">group@university.edu.cn</a></span>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24"><path d="M6 3h4l1.5 5L9 10a12 12 0 0 0 5 5l2-2.5 5 1.5v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
+            <div>
+              <span class="label">Phone · 电话</span>
+              <span class="value">+86-XXX-XXXXXXXX</span>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18"/></svg>
+            <div>
+              <span class="label">Affiliation · 所属单位</span>
+              <span class="value">XX 大学计算机科学与技术学院</span>
+            </div>
+          </div>
+
+          <div class="contact-social">
+            <a href="https://github.com/your-group" title="GitHub" aria-label="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            </a>
+            <a href="https://scholar.google.com" title="Google Scholar" aria-label="Google Scholar">
+              <svg viewBox="0 0 24 24"><path d="M12 3 2 9l10 6 10-6-10-6zm-7 8v4c2 1.5 4.4 2.3 7 2.3s5-.8 7-2.3v-4l-7 4.2L5 11z"/></svg>
+            </a>
+            <a href="mailto:group@university.edu.cn" title="Email" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M2 5.5h20v13H2zM3 7l9 6.5L21 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <div>
+            <strong>课题组位置</strong>
+            <p>嵌入地图占位区域（示例）<br>正式上线时可替换为高德 / 百度 / Google 地图<br>或删除本区块</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="brand-logo">IIP</span>
+          <div>
+            <div style="font-family: var(--font-secondary); font-weight: 700;">智能信息处理课题组</div>
+            <div style="font-size: 0.75rem; color: var(--color-british-gray);">Intelligent Information Processing Group</div>
+          </div>
+        </div>
+        <p>机器学习 · 自然语言处理 · 计算机视觉 · 大数据分析</p>
+        <p>© 2026 IIP Group · XX University</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>快速导航</h4>
+        <a href="#about">课题组简介</a>
+        <a href="#research">研究方向</a>
+        <a href="#team">团队成员</a>
+        <a href="#publications">发表论文</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>更多</h4>
+        <a href="#news">课题组动态</a>
+        <a href="#recruit">招生信息</a>
+        <a href="#achievements">成果数据</a>
+        <a href="#contact">联系我们</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>联系信息</h4>
+        <p>XX 省 XX 市 XX 区 XX 路 XX 号</p>
+        <p>XX 楼 501 室</p>
+        <p><a href="mailto:group@university.edu.cn">group@university.edu.cn</a></p>
+        <p>+86-XXX-XXXXXXXX</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 智能信息处理课题组 · 保留所有权利</span>
+      <span>Intelligent Information Processing Group · XX University</span>
+    </div>
+  </footer>
+
+  <!-- ==================== 交互脚本 ==================== -->
+  <script>
+    // 手机端菜单
+    const toggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', function () {
+      navLinks.classList.toggle('is-open');
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        navLinks.classList.remove('is-open');
+      });
+    });
+
+    // 导航栏滚动阴影
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', function () {
+      header.style.boxShadow = window.scrollY > 10 ? '0 4px 20px rgba(33,26,81,0.08)' : 'none';
+    });
+  </script>
+
+</body>
+</html>
