@@ -279,34 +279,44 @@ section { padding: 5.5rem 0; }
    ========================================================================== */
 .team-banner {
   position: relative;
-  background: #3D1738;   /* deep wine — matches PILIGRIM purple family */
+  background: #fff;
   color: #fff;
-  padding: 6rem 0;
+  padding: 3rem 0;
   overflow: hidden;
 }
-.team-banner::before, .team-banner::after {
-  content: '';
-  position: absolute; border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.08);
+.team-banner .container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
 }
-.team-banner::before { left: -8rem;  bottom: -8rem;  width: 22rem; height: 22rem; }
-.team-banner::after  { right: -10rem; top: -10rem;   width: 30rem; height: 30rem; }
-.team-banner .container { position: relative; z-index: 2; }
 .team-banner-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 3rem;
+  display: flex;
   align-items: center;
+  gap: 2rem;
+  background: #3D1738;   /* deep wine — matches PILIGRIM purple family */
+  border-radius: 18px;
+  padding: 1cm;          /* ~1cm breathing room around photo + text */
+  width: fit-content;
+  max-width: 100%;
+  box-shadow: 0 24px 60px rgba(61, 23, 56, 0.25);
 }
 .team-banner-photo {
-  border-radius: 18px;
+  flex: 0 0 auto;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  margin-left: -3rem;   /* photo bleeds out left edge, PREDICT style */
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   position: relative;
-  z-index: 3;
+  max-height: 480px;      /* shrank from 520px (~1cm smaller) */
+  aspect-ratio: 4 / 5;
+  background: #1a1230;
 }
-.team-banner-photo img { width: 100%; height: auto; display: block; }
+.team-banner-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
 .team-banner-text h2 {
   font-family: var(--font-secondary);
   font-size: clamp(2rem, 4vw, 2.8rem);
@@ -332,9 +342,9 @@ section { padding: 5.5rem 0; }
   transform: translateY(-2px);
 }
 @media (max-width: 720px) {
-  .team-banner { padding: 4rem 0; }
-  .team-banner-inner { grid-template-columns: 1fr; gap: 2rem; }
-  .team-banner-photo { margin-left: 0; }
+  .team-banner { padding: 2rem 0; }
+  .team-banner-inner { flex-direction: column; gap: 1.5rem; padding: 1cm; }
+  .team-banner-photo { max-height: 340px; }
 }
 
 /* ==========================================================================
